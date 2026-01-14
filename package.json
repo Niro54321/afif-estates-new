@@ -58,7 +58,10 @@
     "react-resizable-panels": "^2.1.9",
     "react-router-dom": "^6.30.1",
     "recharts": "^2.15.4",
+<<<<<<< HEAD
     "resend": "^6.7.0",
+=======
+>>>>>>> e819e96e561d9970743051c17290e3ffdf2286e2
     "sonner": "^1.7.4",
     "tailwind-merge": "^2.6.0",
     "tailwindcss-animate": "^1.0.7",
