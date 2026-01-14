@@ -1,0 +1,236 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Afif Luxury Estates - Premium Dark Gold Design System */
+
+@layer base {
+  :root {
+    /* Core luxury palette */
+    --background: 0 0% 4%;
+    --foreground: 43 30% 90%;
+
+    --card: 0 0% 6%;
+    --card-foreground: 43 30% 90%;
+
+    --popover: 0 0% 6%;
+    --popover-foreground: 43 30% 90%;
+
+    /* Gold accent */
+    --primary: 43 56% 58%;
+    --primary-foreground: 0 0% 4%;
+
+    /* Charcoal secondary */
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 43 30% 90%;
+
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 55%;
+
+    --accent: 43 56% 58%;
+    --accent-foreground: 0 0% 4%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 43 20% 20%;
+    --input: 0 0% 12%;
+    --ring: 43 56% 58%;
+
+    --radius: 0.25rem;
+
+    /* Custom luxury tokens */
+    --gold: 43 56% 58%;
+    --gold-light: 43 60% 70%;
+    --gold-dark: 43 50% 45%;
+    --charcoal: 0 0% 8%;
+    --charcoal-light: 0 0% 12%;
+    --obsidian: 0 0% 4%;
+    
+    /* Glassmorphism */
+    --glass-bg: 0 0% 100% / 0.05;
+    --glass-border: 43 56% 58% / 0.2;
+    --glass-glow: 43 56% 58% / 0.15;
+
+    /* Typography */
+    --font-display: 'Cormorant Garamond', serif;
+    --font-body: 'Inter', sans-serif;
+  }
+
+  .dark {
+    --background: 0 0% 4%;
+    --foreground: 43 30% 90%;
+    --card: 0 0% 6%;
+    --card-foreground: 43 30% 90%;
+    --popover: 0 0% 6%;
+    --popover-foreground: 43 30% 90%;
+    --primary: 43 56% 58%;
+    --primary-foreground: 0 0% 4%;
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 43 30% 90%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 55%;
+    --accent: 43 56% 58%;
+    --accent-foreground: 0 0% 4%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 43 20% 20%;
+    --input: 0 0% 12%;
+    --ring: 43 56% 58%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  /* Glassmorphism panel */
+  .glass-panel {
+    @apply relative overflow-hidden;
+    background: hsla(var(--glass-bg));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid hsla(var(--glass-border));
+    box-shadow: 
+      0 0 40px hsla(var(--glass-glow)),
+      inset 0 0 60px hsla(0 0% 100% / 0.02);
+  }
+
+  .glass-panel-glow {
+    @apply glass-panel;
+    box-shadow: 
+      0 0 60px hsla(var(--gold) / 0.2),
+      0 0 100px hsla(var(--gold) / 0.1),
+      inset 0 0 60px hsla(0 0% 100% / 0.02);
+  }
+
+  /* Luxury input */
+  .luxury-input {
+    @apply w-full bg-transparent border-0 border-b px-0 py-4 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-0 transition-all duration-500;
+    border-color: hsla(var(--gold) / 0.3);
+    font-family: var(--font-body);
+    font-weight: 300;
+    letter-spacing: 0.05em;
+  }
+
+  .luxury-input:focus {
+    border-color: hsl(var(--gold));
+    box-shadow: 0 4px 20px hsla(var(--gold) / 0.1);
+  }
+
+  /* Luxury button */
+  .luxury-button {
+    @apply relative overflow-hidden px-12 py-5 text-sm font-medium uppercase tracking-[0.3em] transition-all duration-700;
+    font-family: var(--font-body);
+    background: linear-gradient(135deg, hsl(var(--gold)), hsl(var(--gold-dark)));
+    color: hsl(var(--obsidian));
+  }
+
+  .luxury-button::before {
+    content: '';
+    @apply absolute inset-0 opacity-0 transition-opacity duration-700;
+    background: linear-gradient(135deg, hsl(var(--gold-light)), hsl(var(--gold)));
+  }
+
+  .luxury-button:hover::before {
+    @apply opacity-100;
+  }
+
+  .luxury-button:hover {
+    box-shadow: 
+      0 0 40px hsla(var(--gold) / 0.4),
+      0 0 80px hsla(var(--gold) / 0.2);
+    transform: translateY(-2px);
+  }
+
+  .luxury-button span {
+    @apply relative z-10;
+  }
+
+  /* Fog layer */
+  .fog-layer {
+    @apply absolute inset-0 pointer-events-none;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      hsla(0 0% 100% / 0.02) 25%,
+      hsla(0 0% 100% / 0.04) 50%,
+      hsla(0 0% 100% / 0.02) 75%,
+      transparent 100%
+    );
+  }
+
+  /* Gradient overlays */
+  .gradient-overlay {
+    background: linear-gradient(
+      180deg,
+      hsla(var(--obsidian) / 0.3) 0%,
+      hsla(var(--obsidian) / 0.6) 40%,
+      hsla(var(--obsidian) / 0.9) 100%
+    );
+  }
+
+  /* Brand text */
+  .brand-text {
+    font-family: var(--font-display);
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    color: hsl(var(--gold));
+    text-shadow: 0 0 60px hsla(var(--gold) / 0.5);
+  }
+
+  .brand-text-subtle {
+    font-family: var(--font-display);
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    color: hsla(var(--foreground) / 0.7);
+  }
+}
+
+@layer utilities {
+  .text-gold {
+    color: hsl(var(--gold));
+  }
+
+  .text-gold-light {
+    color: hsl(var(--gold-light));
+  }
+
+  .bg-obsidian {
+    background-color: hsl(var(--obsidian));
+  }
+
+  .bg-charcoal {
+    background-color: hsl(var(--charcoal));
+  }
+
+  .border-gold {
+    border-color: hsl(var(--gold));
+  }
+
+  .glow-gold {
+    box-shadow: 0 0 40px hsla(var(--gold) / 0.3);
+  }
+
+  .text-shadow-gold {
+    text-shadow: 0 0 40px hsla(var(--gold) / 0.5);
+  }
+}
